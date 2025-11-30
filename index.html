@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Unit Converter - Convert between different units of measurement">
+    <title>Unit Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Unit Converter</h1>
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark/light mode">
+                <span class="theme-icon">🌙</span>
+            </button>
+        </header>
+
+        <main>
+            <div class="converter-section">
+                <div class="input-group">
+                    <label for="fromUnit">From Unit</label>
+                    <select id="fromUnit" class="unit-dropdown" aria-label="Select unit to convert from">
+                        <option value="">Select unit...</option>
+                    </select>
+                </div>
+
+                <button id="swapButton" class="swap-button" aria-label="Swap units">
+                    <span class="swap-icon">⇄</span>
+                </button>
+
+                <div class="input-group">
+                    <label for="toUnit">To Unit</label>
+                    <select id="toUnit" class="unit-dropdown" aria-label="Select unit to convert to">
+                        <option value="">Select unit...</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="value-input-section">
+                <label for="valueInput">Value</label>
+                <input 
+                    type="text" 
+                    id="valueInput" 
+                    class="value-input" 
+                    placeholder="Enter value (e.g., 100)"
+                    aria-label="Enter value to convert"
+                    inputmode="decimal"
+                >
+                <div id="errorMessage" class="error-message" role="alert" aria-live="polite"></div>
+            </div>
+
+            <div class="result-section" aria-live="polite" aria-atomic="true">
+                <div id="resultDisplay" class="result-display">
+                    <span class="result-label">Result:</span>
+                    <span id="resultValue" class="result-value">-</span>
+                </div>
+                <div id="formulaDisplay" class="formula-display"></div>
+            </div>
+
+            <div class="recent-section">
+                <h2>Recently Used</h2>
+                <div id="recentList" class="recent-list">
+                    <p class="empty-message">No recent conversions</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Built with vanilla JavaScript</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
